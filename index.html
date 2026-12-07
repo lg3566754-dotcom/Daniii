@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Año Nuevo, mi vida</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #ffd6de 0%, #ffc2ce 55%, #ffb0c0 100%);
+      color: #5c1124;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+
+    .contenido {
+      width: 100%;
+      max-width: 440px;
+      text-align: center;
+    }
+
+    .pantalla {
+      display: none;
+    }
+
+    .pantalla.activa {
+      display: block;
+    }
+
+    .titulo-portada {
+      font-size: 30px;
+      font-weight: 800;
+      color: #8c1534;
+      margin-bottom: 14px;
+      line-height: 1.2;
+    }
+
+    .texto {
+      font-size: 17px;
+      line-height: 1.5;
+      color: #5c1124;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    .amenaza {
+      font-size: 16px;
+      font-weight: 700;
+      color: #a8163b;
+      margin-bottom: 12px;
+    }
+
+    .amor-texto {
+      font-size: 19px;
+      font-weight: 800;
+      color: #8c1534;
+      margin-bottom: 10px;
+    }
+
+    .sube-volumen {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      color: #7d1530;
+      opacity: 0.9;
+    }
+
+    .pregunta-titulo {
+      font-size: 21px;
+      font-weight: 800;
+      color: #7d132e;
+      margin-bottom: 20px;
+      line-height: 1.35;
+    }
+
+    .opciones {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .btn-accion {
+      width: 100%;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background-color: #d92b5b;
+      color: #ffffff;
+      margin-top: 10px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn-accion:active {
+      transform: scale(0.97);
+    }
+
+    .btn-opcion {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid rgba(140, 21, 52, 0.25);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      background: transparent;
+      color: #4f0e1f;
+      text-align: left;
+      transition: transform 0.12s ease, color 0.15s ease;
+    }
+
+    .btn-opcion:hover {
+      color: #9e1438;
+    }
+
+    .btn-opcion:active {
+      transform: scale(0.98);
+    }
+
+    .reaccion {
+      margin-top: 18px;
+      min-height: 36px;
+      font-size: 20px;
+      font-weight: 800;
+      color: #7d112c;
+    }
+
+    .cursiva-blanca {
+      font-family: "Brush Script MT", "Segoe Script", "Lucida Handwriting", cursive;
+      font-size: 34px;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(138, 17, 47, 0.28);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+
+    .escena-video {
+      position: relative;
+      margin-top: 8px;
+    }
+
+    .cuadro-video {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #2b0912;
+    }
+
+    .cuadro-video iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: none;
+    }
+
+    .cuadro-video.revelado iframe {
+      display: block;
+    }
+
+    .envoltorio-regalo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      z-index: 2;
+      background: transparent;
+      display: block;
+      transition: transform 0.16s ease;
+    }
+
+    .envoltorio-regalo:active {
+      transform: scale(0.985);
+    }
+
+    .cuadro-video.revelado .envoltorio-regalo {
+      display: none;
+    }
+
+    .envoltorio-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .guia-video {
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .cuadro-video.revelado + .guia-video {
+      display: none;
+    }
+
+    .nubecita {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #ffffff;
+      color: #8c1534;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 6px 13px;
+      border-radius: 999px;
+      margin-top: 14px;
+      white-space: nowrap;
+      box-shadow: 0 3px 10px rgba(140, 21, 52, 0.14);
+    }
+
+    .flecha-desde-texto {
+      width: 48px;
+      height: 46px;
+      flex-shrink: 0;
+      overflow: visible;
+      margin-left: -2px;
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica-portada" src="portada.mp3" preload="auto"></audio>
+
+  <main class="contenido">
+    <!-- PORTADA -->
+    <section id="pantalla-0" class="pantalla activa">
+      <h1 class="titulo-portada">Mi vida, feliz año nuevo</h1>
+      <p class="texto">Antes de que veas tu detalle responde estas preguntas</p>
+      <p class="amenaza">Que te vaya súperrr (si no, te mato)</p>
+      <p class="amor-texto">Te amo mucho mi amor</p>
+      <button class="btn-accion" type="button" onclick="iniciarQuiz()">Empezar</button>
+      <p class="sube-volumen">sube el volumen</p>
+    </section>
+
+    <!-- PREGUNTA 1 -->
+    <section id="pantalla-1" class="pantalla">
+      <h2 class="pregunta-titulo">1. Qué fecha fue nuestro primer beso?</h2>
+      <div class="opciones">
+        <button class="btn-opcion" type="button" onclick="responder(1, false)">a) 9 de julio</button>
+        <button class="btn-opcion" type="button" onclick="responder(1, true)">b) 8 de junio</button>
+        <button class="btn-opcion" type="button" onclick="responder(1, false)">c) 9 de marzo</button>
+        <button class="btn-opcion" type="button" onclick="responder(1, false)">d) 12 de junio</button>
+      </div>
+      <div id="reaccion-1" class="reaccion" aria-live="polite"></div>
+    </section>
+
+    <!-- PREGUNTA 2 -->
+    <section id="pantalla-2" class="pantalla">
+      <h2 class="pregunta-titulo">2. Cuál es mi apodo favorito (para mi)</h2>
+      <div class="opciones">
+        <button class="btn-opcion" type="button" onclick="responder(2, true)">a) mi amor</button>
+        <button class="btn-opcion" type="button" onclick="responder(2, true)">b) mi vida</button>
+        <button class="btn-opcion" type="button" onclick="responder(2, true)">c) bebé</button>
+        <button class="btn-opcion" type="button" onclick="responder(2, true)">d) todos</button>
+      </div>
+      <div id="reaccion-2" class="reaccion" aria-live="polite"></div>
+    </section>
+
+    <!-- PREGUNTA 3 -->
+    <section id="pantalla-3" class="pantalla">
+      <h2 class="pregunta-titulo">3. Cuántas mascotas vamos a tener de grandes</h2>
+      <div class="opciones">
+        <button class="btn-opcion" type="button" onclick="responder(3, true)">a) 3 gatos y 1 perro</button>
+        <button class="btn-opcion" type="button" onclick="responder(3, true)">b) 2 perros y 0 gatos</button>
+        <button class="btn-opcion" type="button" onclick="responder(3, true)">c) 3 perros y 2 gatos</button>
+        <button class="btn-opcion" type="button" onclick="responder(3, true)">d) 1 perro y 1 gato</button>
+      </div>
+      <div id="reaccion-3" class="reaccion" aria-live="polite"></div>
+    </section>
+
+    <!-- FINAL CON DEDICATORIA EN CURSIVA BLANCA, REGALO ENVUELTO SIN TEXTO, Y FLECHA DESDE "TOCA AQUÍ" AL VIDEO -->
+    <section id="pantalla-4" class="pantalla">
+      <p class="cursiva-blanca">Con mucho amor para ti</p>
+
+      <div class="escena-video">
+        <div id="cuadro-video" class="cuadro-video">
+          <button
+            class="envoltorio-regalo"
+            type="button"
+            onclick="revelarVideo()"
+            aria-label="Abrir regalo"
+          >
+            <svg class="envoltorio-svg" viewBox="0 0 320 180" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="papelRegalo" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff6b8b" />
+                  <stop offset="50%" stop-color="#f03e6b" />
+                  <stop offset="100%" stop-color="#d62453" />
+                </linearGradient>
+                <linearGradient id="cintaRegalo" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff5f7" />
+                  <stop offset="100%" stop-color="#ffd6e0" />
+                </linearGradient>
+                <pattern id="lunares" width="24" height="24" patternUnits="userSpaceOnUse">
+                  <circle cx="6" cy="6" r="2" fill="rgba(255,255,255,0.22)" />
+                  <circle cx="18" cy="18" r="2" fill="rgba(255,255,255,0.22)" />
+                </pattern>
+              </defs>
+
+              <rect x="0" y="0" width="320" height="180" fill="url(#papelRegalo)" />
+              <rect x="0" y="0" width="320" height="180" fill="url(#lunares)" />
+
+              <rect x="145" y="0" width="30" height="180" fill="url(#cintaRegalo)" />
+              <rect x="0" y="76" width="320" height="28" fill="url(#cintaRegalo)" />
+
+              <rect x="145" y="0" width="2" height="180" fill="rgba(140,21,52,0.16)" />
+              <rect x="173" y="0" width="2" height="180" fill="rgba(140,21,52,0.16)" />
+              <rect x="0" y="76" width="320" height="2" fill="rgba(140,21,52,0.16)" />
+              <rect x="0" y="102" width="320" height="2" fill="rgba(140,21,52,0.16)" />
+
+              <path
+                d="M160 90 C 132 54, 102 68, 118 90 C 102 112, 132 126, 160 90 Z"
+                fill="#ffffff"
+                stroke="#e03162"
+                stroke-width="2"
+              />
+              <path
+                d="M160 90 C 188 54, 218 68, 202 90 C 218 112, 188 126, 160 90 Z"
+                fill="#ffffff"
+                stroke="#e03162"
+                stroke-width="2"
+              />
+              <path d="M152 96 L134 134 L148 128 L158 100 Z" fill="#fff0f4" />
+              <path d="M168 96 L186 134 L172 128 L162 100 Z" fill="#fff0f4" />
+              <rect x="149" y="80" width="22" height="20" rx="7" fill="#ffffff" stroke="#e03162" stroke-width="2" />
+            </svg>
+          </button>
+
+          <iframe
+            id="video-yt"
+            data-src="https://www.youtube.com/embed/NnCdlnn2Nf0?si=7iq7McV8A4SYz-cO&autoplay=1&playsinline=1"
+            title="Video sorpresa"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+        </div>
+
+        <div class="guia-video" aria-hidden="true">
+          <span class="nubecita">☁️ toca aquí</span>
+          <svg class="flecha-desde-texto" viewBox="0 0 48 46" fill="none">
+            <path
+              d="M2 28 C 18 28, 30 19, 34 5"
+              stroke="#8c1534"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+            <path
+              d="M27 11 L34.5 3.5 L39.5 13"
+              stroke="#8c1534"
+              stroke-width="2.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const musicaPortada = document.getElementById("musica-portada");
+    let audioCtx = null;
+    let bloqueado = false;
+
+    musicaPortada.addEventListener("timeupdate", () => {
+      if (musicaPortada.duration && musicaPortada.currentTime >= musicaPortada.duration - 5.2) {
+        musicaPortada.pause();
+        musicaPortada.currentTime = 0;
+      }
+    });
+
+    function obtenerContextoAudio() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function sonarPedo() {
+      const ctx = obtenerContextoAudio();
+      if (!ctx) return;
+
+      const ahora = ctx.currentTime;
+      const duracion = 0.62;
+
+      const osc = ctx.createOscillator();
+      osc.type = "sawtooth";
+      osc.frequency.setValueAtTime(145, ahora);
+      osc.frequency.exponentialRampToValueAtTime(62, ahora + 0.22);
+      osc.frequency.exponentialRampToValueAtTime(98, ahora + 0.36);
+      osc.frequency.exponentialRampToValueAtTime(44, ahora + duracion);
+
+      const lfo = ctx.createOscillator();
+      lfo.type = "sine";
+      lfo.frequency.setValueAtTime(34, ahora);
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.setValueAtTime(28, ahora);
+      lfo.connect(lfoGain);
+      lfoGain.connect(osc.frequency);
+
+      const bufferSize = Math.floor(ctx.sampleRate * duracion);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const data = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        data[i] = Math.random() * 2 - 1;
+      }
+
+      const noise = ctx.createBufferSource();
+      noise.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(190, ahora);
+      filter.Q.setValueAtTime(4.5, ahora);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, ahora);
+      gain.gain.linearRampToValueAtTime(0.55, ahora + 0.04);
+      gain.gain.setValueAtTime(0.45, ahora + 0.32);
+      gain.gain.exponentialRampToValueAtTime(0.001, ahora + duracion);
+
+      osc.connect(filter);
+      noise.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(ahora);
+      lfo.start(ahora);
+      noise.start(ahora);
+
+      osc.stop(ahora + duracion);
+      lfo.stop(ahora + duracion);
+      noise.stop(ahora + duracion);
+    }
+
+    function sonarLlanto() {
+      const ctx = obtenerContextoAudio();
+      if (!ctx) return;
+
+      const ahora = ctx.currentTime;
+      const duracion = 0.85;
+
+      const osc = ctx.createOscillator();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(520, ahora);
+      osc.frequency.linearRampToValueAtTime(640, ahora + 0.18);
+      osc.frequency.exponentialRampToValueAtTime(310, ahora + 0.52);
+      osc.frequency.linearRampToValueAtTime(430, ahora + 0.68);
+      osc.frequency.exponentialRampToValueAtTime(260, ahora + duracion);
+
+      const vibrato = ctx.createOscillator();
+      vibrato.type = "sine";
+      vibrato.frequency.setValueAtTime(11, ahora);
+      const vibGain = ctx.createGain();
+      vibGain.gain.setValueAtTime(24, ahora);
+      vibrato.connect(vibGain);
+      vibGain.connect(osc.frequency);
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = "bandpass";
+      filter.frequency.setValueAtTime(950, ahora);
+      filter.Q.setValueAtTime(2.2, ahora);
+
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.001, ahora);
+      gain.gain.linearRampToValueAtTime(0.42, ahora + 0.08);
+      gain.gain.setValueAtTime(0.35, ahora + 0.45);
+      gain.gain.exponentialRampToValueAtTime(0.001, ahora + duracion);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(ahora);
+      vibrato.start(ahora);
+      osc.stop(ahora + duracion);
+      vibrato.stop(ahora + duracion);
+    }
+
+    function mostrarPantalla(numero) {
+      document.querySelectorAll(".pantalla").forEach((el) => {
+        el.classList.remove("activa");
+      });
+      document.getElementById("pantalla-" + numero).classList.add("activa");
+    }
+
+    function iniciarQuiz() {
+      obtenerContextoAudio();
+      musicaPortada.play().catch(() => {});
+      mostrarPantalla(1);
+    }
+
+    function responder(numPregunta, esCorrecta) {
+      if (bloqueado) return;
+      bloqueado = true;
+
+      const reaccionEl = document.getElementById("reaccion-" + numPregunta);
+      if (esCorrecta) {
+        reaccionEl.textContent = "súper bien mi amor";
+        sonarPedo();
+      } else {
+        reaccionEl.textContent = "TE ODIO FEA 😭";
+        sonarLlanto();
+      }
+
+      setTimeout(() => {
+        bloqueado = false;
+        const siguiente = numPregunta < 3 ? numPregunta + 1 : 4;
+        mostrarPantalla(siguiente);
+      }, 1350);
+    }
+
+    function revelarVideo() {
+      musicaPortada.pause();
+      const cuadro = document.getElementById("cuadro-video");
+      const iframe = document.getElementById("video-yt");
+
+      cuadro.classList.add("revelado");
+      if (!iframe.src) {
+        iframe.src = iframe.getAttribute("data-src");
+      }
+    }
+  </script>
+</body>
+</html>
